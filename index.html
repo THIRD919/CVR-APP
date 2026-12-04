@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth scroll-pt-20 motion-reduce:scroll-auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CVR-APP · CMU</title>
+    <meta name="description" content="โครงการเครือข่ายส่งต่อสัตว์ป่วยและความร่วมมือทางวิชาการ คณะสัตวแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่ สะสมคะแนน CVAP รับสิทธิประโยชน์ Silver, Gold, Platinum Partner">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Poppins:wght@700;800&family=Open+Sans:wght@400;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v4 (CDN – คอมไพล์ class ในเบราว์เซอร์) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-brand-blue: #2e9bd6;
+            --color-brand-blue-600: #1f7fb8;
+            --color-brand-purple: #8e5bb8;
+            --color-purple-soft: #e6daf3;
+            --color-navy: #1d3a8a;
+            --color-ink: #1b2440;
+            --color-muted: #5b6684;
+            --color-line: #e3e8f2;
+            --color-tint: #f4f8fd;
+
+            --font-sans: "IBM Plex Sans Thai", system-ui, sans-serif;
+            --font-display: Poppins, "IBM Plex Sans Thai", sans-serif;
+            --font-logo: "Open Sans", sans-serif;
+
+            --shadow-card: 0 10px 30px rgb(29 58 138 / .08);
+            --shadow-card-lg: 0 24px 60px rgb(29 58 138 / .16);
+
+            /* xs = จอเล็กกว่า 400px, nav = จุดที่เมนูเต็มแสดง (≥1121px) */
+            --breakpoint-xs: 25.0625rem;
+            --breakpoint-nav: 70.0625rem;
+        }
+
+        @utility wrap {
+            width: min(1160px, 100% - 40px);
+            margin-inline: auto;
+            @media (width < 40rem) { width: calc(100% - 32px); }
+        }
+        @utility bg-brand-grad {
+            background-image: linear-gradient(120deg, #2e9bd6 0%, #5a86cf 50%, #8e5bb8 100%);
+        }
+        @utility text-grad {
+            background-image: linear-gradient(120deg, #2e9bd6 0%, #5a86cf 50%, #8e5bb8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        @utility border-grad {
+            border-color: transparent;
+            background: linear-gradient(#fff, #fff) padding-box,
+                        linear-gradient(120deg, #2e9bd6 0%, #5a86cf 50%, #8e5bb8 100%) border-box;
+        }
+        @utility hero-ribbon {
+            border-radius: 9999px;
+            background:
+                radial-gradient(circle at center, #fff 46%, transparent 47%),
+                conic-gradient(from 200deg, #7cc8f0, #2e9bd6, #6a4fb0, #b495d6, #7cc8f0);
+            opacity: .22;
+        }
+
+        @layer base {
+            body { @apply bg-white font-sans text-ink leading-[1.7] antialiased max-sm:text-[15px]; }
+            h1, h2, h3 { @apply leading-[1.3]; }
+            h1, h2, h3, p, li, strong { overflow-wrap: break-word; }
+        }
+
+        /* แอนิเมชันตอนเลื่อนมาเห็น (ควบคุมด้วย app.js) */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+        .reveal.is-visible { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+        @media print { .reveal { opacity: 1 !important; transform: none !important; } }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header id="top" data-nav
+        class="sticky top-0 z-50 border-b border-transparent bg-white/85 backdrop-blur-md transition data-scrolled:border-line data-scrolled:shadow-[0_4px_20px_rgb(29_58_138/.06)] print:hidden">
+    <div class="wrap flex h-[80px] items-center justify-between gap-4 max-sm:h-[68px]">
+        <a href="#top" class="block min-w-0 shrink no-underline">
+            <img src="assets/img/logo-cvr-app.png" width="1603" height="497"
+                 alt="CVR-APP – CMU Veterinary Referral &amp; Academic Partnership Program, Faculty of Veterinary Medicine, Chiang Mai University"
+                 class="block h-[60px] w-auto max-w-full max-sm:h-[48px]">
+        </a>
+
+        <button type="button" data-nav-toggle aria-label="เปิดเมนู" aria-expanded="false" aria-controls="nav-menu"
+                class="group shrink-0 cursor-pointer p-2 nav:hidden">
+            <span class="my-[5px] block h-0.5 w-[22px] rounded bg-navy transition group-aria-expanded:translate-y-[7px] group-aria-expanded:rotate-45"></span>
+            <span class="my-[5px] block h-0.5 w-[22px] rounded bg-navy transition group-aria-expanded:opacity-0"></span>
+            <span class="my-[5px] block h-0.5 w-[22px] rounded bg-navy transition group-aria-expanded:-translate-y-[7px] group-aria-expanded:-rotate-45"></span>
+        </button>
+
+        <nav id="nav-menu" data-nav-menu
+             class="invisible absolute inset-x-0 top-full flex max-h-[calc(100vh-80px)] -translate-y-2 flex-col items-stretch overflow-y-auto border-b border-line bg-white px-5 pt-2 pb-5 opacity-0 shadow-[0_18px_30px_rgb(29_58_138/.1)] transition duration-200
+                    data-open:visible data-open:translate-y-0 data-open:opacity-100
+                    nav:visible nav:static nav:max-h-none nav:translate-y-0 nav:flex-row nav:items-center nav:gap-[1.1rem] nav:overflow-visible nav:border-0 nav:bg-transparent nav:p-0 nav:opacity-100 nav:shadow-none xl:gap-6">
+                            <a href="#tiers" class="border-b border-line py-3.5 font-medium whitespace-nowrap text-muted no-underline hover:text-brand-blue-600 nav:border-0 nav:py-0">ระดับสมาชิก</a>
+                            <a href="#points" class="border-b border-line py-3.5 font-medium whitespace-nowrap text-muted no-underline hover:text-brand-blue-600 nav:border-0 nav:py-0">สะสมคะแนน</a>
+                            <a href="#support" class="border-b border-line py-3.5 font-medium whitespace-nowrap text-muted no-underline hover:text-brand-blue-600 nav:border-0 nav:py-0">บริการเครือข่าย</a>
+                            <a href="#about" class="border-b border-line py-3.5 font-medium whitespace-nowrap text-muted no-underline hover:text-brand-blue-600 nav:border-0 nav:py-0">เกี่ยวกับโครงการ</a>
+                        <a href="assets/docs/CVR-APP-2026.pdf" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 rounded-full font-semibold no-underline transition duration-200 hover:-translate-y-0.5 bg-brand-grad text-white shadow-[0_8px_20px_rgb(46_155_214/.3)] hover:shadow-[0_12px_26px_rgb(46_155_214/.38)] mt-3.5 justify-center px-[1.1em] py-2 text-[.9rem] whitespace-nowrap nav:mt-0">
+                <svg class="size-[1.15em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> เอกสารโครงการ
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- ===== HERO ===== -->
+    <section class="relative isolate overflow-hidden pt-[72px] pb-14 max-sm:pt-9 max-sm:pb-10">
+        <div aria-hidden="true"
+             class="hero-ribbon absolute -top-[140px] -right-[220px] -z-10 size-[680px] max-lg:-top-[180px] max-lg:-right-[260px] max-lg:size-[520px] print:hidden"></div>
+        <div class="wrap">
+            <div class="max-w-[820px]">
+                <p class="mb-2.5 text-[.85rem] font-semibold tracking-[.02em] text-brand-purple">
+                    ปีโครงการ 2026 · คณะสัตวแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่                </p>
+                <h1 class="mb-2 text-[clamp(2rem,4.4vw,3.3rem)] font-bold text-navy">
+                    ส่งต่อเคส สะสมคะแนน<br>
+                    <span class="text-grad">ยกระดับสู่ Platinum Partner</span>
+                </h1>
+                <p class="max-w-[40em] text-[1.1rem] text-muted [&_strong]:text-ink">
+                    เข้าร่วมเครือข่าย <strong>CMU Veterinary Referral &amp; Academic Partnership Program</strong>
+                    ทุกเคสที่ส่งต่อและทุกกิจกรรมวิชาการจะได้ <strong>คะแนน CVAP</strong>
+                    เพื่อแลกเป็นสิทธิประโยชน์ทางวิชาการ พร้อมรายงานผลเคสกลับถึงคุณภายใน 48 ชั่วโมง
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3 print:hidden">
+                    <a href="#tiers" class="inline-flex items-center gap-2 rounded-full font-semibold no-underline transition duration-200 hover:-translate-y-0.5 bg-brand-grad text-white shadow-[0_8px_20px_rgb(46_155_214/.3)] hover:shadow-[0_12px_26px_rgb(46_155_214/.38)] px-6 py-3 max-sm:flex-auto max-sm:justify-center">ดูสิทธิประโยชน์</a>
+                    <a href="#points" class="inline-flex items-center gap-2 rounded-full font-semibold no-underline transition duration-200 hover:-translate-y-0.5 bg-white text-navy ring-2 ring-inset ring-line hover:ring-brand-blue px-6 py-3 max-sm:flex-auto max-sm:justify-center">เกณฑ์การได้คะแนน</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 6. ระดับสมาชิก ===== -->
+    <section id="tiers" class="py-[88px] max-sm:py-14">
+        <div class="wrap">
+            <header class="mb-10 max-w-[760px] max-sm:mb-7" data-reveal><p class="mb-2.5 text-[.85rem] font-semibold tracking-[.02em] text-brand-purple">6. ระดับสมาชิก</p><h2 class="mb-2 text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-navy">สามระดับ สิทธิประโยชน์เพิ่มขึ้นตามความร่วมมือ</h2><p class="text-muted">ระดับสมาชิกคำนวณจากคะแนนสะสม CVAP และประกาศทุกเดือนมกราคม</p></header>
+            <div class="grid gap-5 lg:grid-cols-3">
+                                    <article data-reveal
+                             class="relative rounded-[18px] bg-white shadow-card p-7 transition duration-300 hover:shadow-card-lg lg:hover:-translate-y-1.5 max-sm:p-[22px] sm:max-lg:grid sm:max-lg:grid-cols-[200px_1fr] sm:max-lg:items-start sm:max-lg:gap-x-7 print:shadow-none border border-line">
+                                                <div class="inline-block justify-self-start rounded-full px-4 py-1.5 text-[.95rem] font-bold text-white bg-[linear-gradient(120deg,#a7b0bd,#6f7a8c)] sm:max-lg:col-start-1">
+                            Silver Partner                        </div>
+                        <p class="mt-4 mb-5 text-muted sm:max-lg:col-start-1 sm:max-lg:mb-0">
+                            <strong class="mr-1 font-display text-[1.8rem] text-ink">100 – 199</strong> คะแนนต่อปี
+                        </p>
+                        <ul class="sm:max-lg:col-start-2 sm:max-lg:row-span-2 sm:max-lg:row-start-1">
+                                                            <li class="flex gap-2.5 border-t border-line py-2 text-[.95rem] [&_strong]:text-navy sm:max-lg:first:border-t-0 sm:max-lg:first:pt-0">
+                                    <svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>ส่วนลดค่าลงทะเบียนกิจกรรมวิชาการ <strong>ร้อยละ 10</strong> สำหรับบุคลากรในหน่วยงาน 3 คนต่อปี</span>
+                                </li>
+                                                            <li class="flex gap-2.5 border-t border-line py-2 text-[.95rem] [&_strong]:text-navy sm:max-lg:first:border-t-0 sm:max-lg:first:pt-0">
+                                    <svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>คูปองส่วนลดค่ารักษาพยาบาล NOVEL ร้อยละ 10 (<strong>10 ใบ</strong>ต่อปี)</span>
+                                </li>
+                                                            <li class="flex gap-2.5 border-t border-line py-2 text-[.95rem] [&_strong]:text-navy sm:max-lg:first:border-t-0 sm:max-lg:first:pt-0">
+                                    <svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>ประกาศเกียรติคุณประจำปี</span>
+                                </li>
+                                                    </ul>
+                    </article>
+                                    <article data-reveal
+                             class="relative rounded-[18px] bg-white shadow-card p-7 transition duration-300 hover:shadow-card-lg lg:hover:-translate-y-1.5 max-sm:p-[22px] sm:max-lg:grid sm:max-lg:grid-cols-[200px_1fr] sm:max-lg:items-start sm:max-lg:gap-x-7 print:shadow-none border border-line">
+                                                <div class="inline-block justify-self-start rounded-full px-4 py-1.5 text-[.95rem] font-bold text-white bg-[linear-gradient(120deg,#f2b48f,#d9784a)] sm:max-lg:col-start-1">
+                            Gold Partner                        </div>
+                        <p class="mt-4 mb-5 text-muted sm:max-lg:col-start-1 sm:max-lg:mb-0">
+                            <strong class="mr-1 font-display text-[1.8rem] text-ink">200 – 399</strong> คะแนนต่อปี
+                        </p>
+                        <ul class="sm:max-lg:col-start-2 sm:max-lg:row-span-2 sm:max-lg:row-start-1">
+                                                            <li class="flex gap-2.5 border-t border-line py-2 text-[.95rem] [&_strong]:text-navy sm:max-lg:first:border-t-0 sm:max-lg:first:pt-0">
+                                    <svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>ส่วนลดค่าลงทะเบียนกิจกรรมวิชาการ <strong>ร้อยละ 20</strong> สำหรับบุคลากรในหน่วยงาน 4 คนต่อปี</span>
+                                </li>
+                                                            <li class="flex gap-2.5 border-t border-line py-2 text-[.95rem] [&_strong]:text-navy sm:max-lg:first:border-t-0 sm:max-lg:first:pt-0">
+                                    <svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>คูปองส่วนลดค่ารักษาพยาบาล NOVEL ร้อยละ 10 (<strong>20 ใบ</strong>ต่อปี)</span>
+                                </li>
+                                                            <li class="flex gap-2.5 border-t border-line py-2 text-[.95rem] [&_strong]:text-navy sm:max-lg:first:border-t-0 sm:max-lg:first:pt-0">
+                                    <svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>ประกาศเกียรติคุณประจำปี</span>
+                                </li>
+                                                    </ul>
+                    </article>
+                                    <article data-reveal
+                             class="relative rounded-[18px] bg-white shadow-card p-7 transition duration-300 hover:shadow-card-lg lg:hover:-translate-y-1.5 max-sm:p-[22px] sm:max-lg:grid sm:max-lg:grid-cols-[200px_1fr] sm:max-lg:items-start sm:max-lg:gap-x-7 print:shadow-none border-2 border-grad">
+                                                    <span class="absolute -top-3 right-5 rounded-full bg-brand-purple px-3 py-0.5 text-[.78rem] font-semibold text-white">สิทธิ์สูงสุด</span>
+                                                <div class="inline-block justify-self-start rounded-full px-4 py-1.5 text-[.95rem] font-bold text-white bg-[linear-gradient(120deg,#4e74c4,#6a4fb0)] sm:max-lg:col-start-1">
+                            Platinum Partner                        </div>
+                        <p class="mt-4 mb-5 text-muted sm:max-lg:col-start-1 sm:max-lg:mb-0">
+                            <strong class="mr-1 font-display text-[1.8rem] text-ink">400 ขึ้นไป</strong> คะแนนต่อปี
+                        </p>
+                        <ul class="sm:max-lg:col-start-2 sm:max-lg:row-span-2 sm:max-lg:row-start-1">
+                                                            <li class="flex gap-2.5 border-t border-line py-2 text-[.95rem] [&_strong]:text-navy sm:max-lg:first:border-t-0 sm:max-lg:first:pt-0">
+                                    <svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>ส่วนลดค่าลงทะเบียนกิจกรรมวิชาการ <strong>ร้อยละ 30</strong> สำหรับบุคลากรในหน่วยงาน 5 คนต่อปี</span>
+                                </li>
+                                                            <li class="flex gap-2.5 border-t border-line py-2 text-[.95rem] [&_strong]:text-navy sm:max-lg:first:border-t-0 sm:max-lg:first:pt-0">
+                                    <svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>คูปองส่วนลดค่ารักษาพยาบาล NOVEL ร้อยละ 10 (<strong>30 ใบ</strong>ต่อปี)</span>
+                                </li>
+                                                            <li class="flex gap-2.5 border-t border-line py-2 text-[.95rem] [&_strong]:text-navy sm:max-lg:first:border-t-0 sm:max-lg:first:pt-0">
+                                    <svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>สิทธิ์เข้าร่วม Workshop <strong>โดยไม่มีค่าใช้จ่าย</strong> สำหรับบุคลากรในหน่วยงาน 1 คนต่อปี</span>
+                                </li>
+                                                            <li class="flex gap-2.5 border-t border-line py-2 text-[.95rem] [&_strong]:text-navy sm:max-lg:first:border-t-0 sm:max-lg:first:pt-0">
+                                    <svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>ประกาศเกียรติคุณประจำปี</span>
+                                </li>
+                                                    </ul>
+                    </article>
+                            </div>
+
+            <div class="mt-8 grid gap-5 lg:grid-cols-3">
+                                    <div data-reveal class="rounded-r-xl border-l-4 border-brand-blue bg-tint p-[22px]">
+                        <h3 class="mb-2 text-base font-bold text-navy">การสะสมคะแนน (Rolling 3-Year Point)</h3>
+                        <p class="text-[.92rem] text-muted">สะสมได้ไม่เกิน 3 ปีปฏิทิน โดยนำคะแนนในช่วง 3 ปีปฏิทินล่าสุดมาคำนวณระดับสมาชิก เมื่อคะแนนของปีใดถูกนำมาคำนวณครบ 3 ปีแล้ว จะสิ้นอายุและถูกตัดออกในปีถัดไป สำหรับปีแรกของโครงการ ให้นับตั้งแต่วันที่โครงการเริ่มดำเนินการจนถึง 31 ธันวาคมของปีนั้น และนับเป็นปีแรกของการสะสม</p>
+                    </div>
+                                    <div data-reveal class="rounded-r-xl border-l-4 border-brand-blue bg-tint p-[22px]">
+                        <h3 class="mb-2 text-base font-bold text-navy">การประกาศระดับสมาชิก</h3>
+                        <p class="text-[.92rem] text-muted">คณะสัตวแพทยศาสตร์สรุปคะแนนและประกาศระดับสมาชิกภายในเดือนมกราคมของทุกปี ระดับที่ประกาศมีผลตั้งแต่วันที่ประกาศจนถึงก่อนการประกาศครั้งถัดไป</p>
+                    </div>
+                                    <div data-reveal class="rounded-r-xl border-l-4 border-brand-blue bg-tint p-[22px]">
+                        <h3 class="mb-2 text-base font-bold text-navy">การใช้สิทธิประโยชน์</h3>
+                        <p class="text-[.92rem] text-muted">ใช้ได้เฉพาะในปีที่ระดับสมาชิกนั้นมีผลบังคับใช้ ไม่สามารถสะสม โอน หรือทดแทนเป็นสิทธิในปีถัดไป เว้นแต่ศูนย์ NOVEL จะกำหนดไว้เป็นอย่างอื่น</p>
+                    </div>
+                            </div>
+        </div>
+    </section>
+
+    <!-- ===== 4–5. หลักเกณฑ์คะแนน ===== -->
+    <section id="points" class="bg-tint py-[88px] max-sm:py-14">
+        <div class="wrap">
+            <header class="mb-10 max-w-[760px] max-sm:mb-7" data-reveal><p class="mb-2.5 text-[.85rem] font-semibold tracking-[.02em] text-brand-purple">4–5. ระบบคะแนน CMU Veterinary Academic Point (CVAP)</p><h2 class="mb-2 text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-navy">ได้คะแนนจากอะไรบ้าง</h2><p class="text-muted">CVAP คือคะแนนสะสมสำหรับองค์กรสมาชิก เพื่อใช้รับสิทธิประโยชน์ทางวิชาการ</p></header>
+            <div data-reveal class="grid gap-8 rounded-[18px] bg-white shadow-card p-7 sm:grid-cols-2 sm:gap-x-12 max-sm:gap-6 max-sm:p-5 print:shadow-none">
+                                                        <div class="min-w-0 ">
+                        <h3 class="mb-2 text-[1.05rem] font-bold text-navy">5.1 ด้านเครือข่ายการรักษา</h3>
+                        <ul>
+                                                            <li class="flex items-center justify-between gap-4 border-b border-line py-2.5 text-[.95rem] max-sm:flex-col max-sm:items-start max-sm:gap-1">
+                                    <span>Referral Case</span>
+                                    <span class="shrink-0 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
+                                        <b class="font-display text-[1.05rem] text-brand-blue-600">2</b> คะแนน                                    </span>
+                                </li>
+                                                            <li class="flex items-center justify-between gap-4 border-b border-line py-2.5 text-[.95rem] max-sm:flex-col max-sm:items-start max-sm:gap-1">
+                                    <span>Referral Case ที่เข้ารับการรักษาแบบผู้ป่วยใน (IPD)</span>
+                                    <span class="shrink-0 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
+                                        <b class="font-display text-[1.05rem] text-brand-blue-600">5</b> คะแนนเพิ่มเติม                                    </span>
+                                </li>
+                                                            <li class="flex items-center justify-between gap-4 border-b border-line py-2.5 text-[.95rem] max-sm:flex-col max-sm:items-start max-sm:gap-1">
+                                    <span>Referral Case ที่ได้รับการผ่าตัดเฉพาะ</span>
+                                    <span class="shrink-0 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
+                                        <b class="font-display text-[1.05rem] text-brand-blue-600">5</b> คะแนนเพิ่มเติม                                    </span>
+                                </li>
+                                                    </ul>
+                    </div>
+                                                        <div class="min-w-0 ">
+                        <h3 class="mb-2 text-[1.05rem] font-bold text-navy">5.2 ด้านการพัฒนาวิชาชีพ</h3>
+                        <ul>
+                                                            <li class="flex items-center justify-between gap-4 border-b border-line py-2.5 text-[.95rem] max-sm:flex-col max-sm:items-start max-sm:gap-1">
+                                    <span>ส่งสัตวแพทย์ พยาบาลสัตว์ หรือผู้ช่วยสัตวแพทย์เข้าร่วมอบรม</span>
+                                    <span class="shrink-0 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
+                                        <b class="font-display text-[1.05rem] text-brand-blue-600">2</b> คะแนน ต่อคน                                    </span>
+                                </li>
+                                                            <li class="flex items-center justify-between gap-4 border-b border-line py-2.5 text-[.95rem] max-sm:flex-col max-sm:items-start max-sm:gap-1">
+                                    <span>เข้าร่วม Life long education, Webinar หรือ CE Online</span>
+                                    <span class="shrink-0 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
+                                        <b class="font-display text-[1.05rem] text-brand-blue-600">2</b> คะแนน ต่อคน                                    </span>
+                                </li>
+                                                    </ul>
+                    </div>
+                                                        <div class="min-w-0 sm:col-start-2 sm:row-span-2 sm:row-start-1">
+                        <h3 class="mb-2 text-[1.05rem] font-bold text-navy">5.3 ด้านวิชาการและการสร้างองค์ความรู้</h3>
+                        <ul>
+                                                            <li class="flex items-center justify-between gap-4 border-b border-line py-2.5 text-[.95rem] max-sm:flex-col max-sm:items-start max-sm:gap-1">
+                                    <span>นำเสนอผลงานวิชาการในการจัดประชุมวิชาการ</span>
+                                    <span class="shrink-0 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
+                                        <b class="font-display text-[1.05rem] text-brand-blue-600">5</b> คะแนน ต่อผลงาน                                    </span>
+                                </li>
+                                                            <li class="flex items-center justify-between gap-4 border-b border-line py-2.5 text-[.95rem] max-sm:flex-col max-sm:items-start max-sm:gap-1">
+                                    <span>ตีพิมพ์ผลงานวิชาการร่วมกับคณะในวารสารนานาชาติ (Scopus)</span>
+                                    <span class="shrink-0 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
+                                        <b class="font-display text-[1.05rem] text-brand-blue-600">20</b> คะแนน ต่อผลงาน                                    </span>
+                                </li>
+                                                            <li class="flex items-center justify-between gap-4 border-b border-line py-2.5 text-[.95rem] max-sm:flex-col max-sm:items-start max-sm:gap-1">
+                                    <span>ร่วมเป็นวิทยากรบรรยายที่จัดโดยคณะ</span>
+                                    <span class="shrink-0 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
+                                        <b class="font-display text-[1.05rem] text-brand-blue-600">20</b> คะแนน ต่อคน                                    </span>
+                                </li>
+                                                            <li class="flex items-center justify-between gap-4 border-b border-line py-2.5 text-[.95rem] max-sm:flex-col max-sm:items-start max-sm:gap-1">
+                                    <span>ร่วมเป็นแหล่งฝึกงานหรือศึกษาดูงาน</span>
+                                    <span class="shrink-0 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
+                                        <b class="font-display text-[1.05rem] text-brand-blue-600">30</b> คะแนน ต่อครั้ง                                    </span>
+                                </li>
+                                                    </ul>
+                    </div>
+                                <p class="col-span-full text-[.9rem] text-muted"><strong>หมายเหตุ:</strong> คะแนนสามารถสะสมได้ไม่เกิน 3 ปี</p>
+            </div>
+
+            <div class="mt-7 grid gap-5 sm:grid-cols-2">
+                <div data-reveal class="rounded-[18px] bg-white shadow-card px-7 py-6 max-sm:p-5 print:shadow-none">
+                    <h3 class="mb-2 text-[1.05rem] font-bold text-navy">คะแนน CVAP ใช้สำหรับ</h3>
+                    <ul>
+                                                    <li class="flex gap-2.5 py-1.5"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-[#1f9d6b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>ส่วนลดค่าลงทะเบียนประชุมวิชาการ Workshop หรือ Continuing Education</li>
+                                                    <li class="flex gap-2.5 py-1.5"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-[#1f9d6b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>ส่งบุคลากรเข้ารับการฝึกอบรม</li>
+                                            </ul>
+                </div>
+                <div data-reveal class="rounded-[18px] bg-white shadow-card px-7 py-6 max-sm:p-5 print:shadow-none">
+                    <h3 class="mb-2 text-[1.05rem] font-bold text-navy">CVAP ไม่สามารถ</h3>
+                    <ul>
+                                                    <li class="flex gap-2.5 py-1.5"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-[#d14b5a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>แลกเป็นเงินสด</li>
+                                                    <li class="flex gap-2.5 py-1.5"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-[#d14b5a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>แลกเป็นทรัพย์สิน</li>
+                                                    <li class="flex gap-2.5 py-1.5"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-[#d14b5a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>ใช้ชำระค่ารักษาพยาบาล</li>
+                                                    <li class="flex gap-2.5 py-1.5"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-[#d14b5a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>ใช้เป็นส่วนลดค่าบริการทางการแพทย์</li>
+                                                    <li class="flex gap-2.5 py-1.5"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-[#d14b5a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>โอนขายหรือซื้อขายระหว่างสมาชิก</li>
+                                            </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 7–9. บริการเครือข่าย ===== -->
+        <section id="support" class="py-[88px] max-sm:py-14">
+        <div class="wrap">
+            <header class="mb-10 max-w-[760px] max-sm:mb-7" data-reveal><p class="mb-2.5 text-[.85rem] font-semibold tracking-[.02em] text-brand-purple">7–9. บริการสำหรับสมาชิกเครือข่าย</p><h2 class="mb-2 text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-navy">ปรึกษาก่อนส่ง รู้ผลหลังส่ง ได้รับการยกย่อง</h2></header>
+            <div class="grid gap-5 lg:grid-cols-3">
+                <article data-reveal class="min-w-0 rounded-[18px] border border-line bg-white p-7 shadow-card max-sm:p-5 print:shadow-none">
+                    <div class="flex items-center gap-4 lg:block"><span class="grid size-[52px] shrink-0 place-items-center rounded-[14px] bg-brand-grad text-white"><svg class="size-[1.15em] shrink-0 size-[26px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 10h8M8 13h5"/></svg></span><div><p class="mb-0.5 text-[.8rem] font-semibold text-brand-purple lg:mt-4">Partner Clinical Support Program</p><h3 class="text-[1.2rem] font-bold text-navy">Consult Before Referral</h3></div></div>                    <p class="mt-3 mb-4 text-[.94rem] text-muted">ขอคำปรึกษาจากคณาจารย์และสัตวแพทย์ผู้เชี่ยวชาญของคณะฯ ผ่านระบบประสานงานของศูนย์ NOVEL ครอบคลุมสาขา</p>
+                    <ul class="flex flex-wrap gap-2">
+                                                    <li class="rounded-full bg-tint px-3.5 py-1 text-[.88rem] font-medium text-brand-blue-600">อายุรกรรม</li>
+                                                    <li class="rounded-full bg-tint px-3.5 py-1 text-[.88rem] font-medium text-brand-blue-600">ศัลยกรรม</li>
+                                                    <li class="rounded-full bg-tint px-3.5 py-1 text-[.88rem] font-medium text-brand-blue-600">วิสัญญีวิทยา</li>
+                                                    <li class="rounded-full bg-tint px-3.5 py-1 text-[.88rem] font-medium text-brand-blue-600">เวชศาสตร์ฉุกเฉิน</li>
+                                                    <li class="rounded-full bg-tint px-3.5 py-1 text-[.88rem] font-medium text-brand-blue-600">ประสาทวิทยา</li>
+                                                    <li class="rounded-full bg-tint px-3.5 py-1 text-[.88rem] font-medium text-brand-blue-600">โรคหัวใจ</li>
+                                                    <li class="rounded-full bg-tint px-3.5 py-1 text-[.88rem] font-medium text-brand-blue-600">มะเร็งวิทยา</li>
+                                            </ul>
+                </article>
+
+                <article data-reveal class="min-w-0 rounded-[18px] border border-line bg-white p-7 shadow-card max-sm:p-5 print:shadow-none">
+                    <div class="flex items-center gap-4 lg:block"><span class="grid size-[52px] shrink-0 place-items-center rounded-[14px] bg-brand-grad text-white"><svg class="size-[1.15em] shrink-0 size-[26px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><div><p class="mb-0.5 text-[.8rem] font-semibold text-brand-purple lg:mt-4">Referral Communication Program</p><h3 class="text-[1.2rem] font-bold text-navy">รายงานผลกลับถึงผู้ส่งต่อ</h3></div></div>                    <p class="mt-3 mb-4 text-[.94rem] text-muted">ศูนย์ NOVEL เป็นผู้ประสานงานหลักในการสื่อสารกลับไปยังสัตวแพทย์ผู้ส่งต่อ สมาชิกจะได้รับรายงาน เช่น</p>
+                    <ul>
+                                                    <li class="flex gap-2 py-1 text-[.94rem]"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Referral Summary Report</li>
+                                                    <li class="flex gap-2 py-1 text-[.94rem]"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Diagnostic Summary</li>
+                                                    <li class="flex gap-2 py-1 text-[.94rem]"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Surgical Report</li>
+                                                    <li class="flex gap-2 py-1 text-[.94rem]"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Discharge Report</li>
+                                                    <li class="flex gap-2 py-1 text-[.94rem]"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Follow-up Recommendation</li>
+                                            </ul>
+                    <p class="mt-4 flex items-center gap-2 rounded-xl bg-purple-soft px-4 py-3 text-[.92rem] text-navy">
+                        <svg class="size-[1.15em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>เป้าหมายส่งข้อมูลสำคัญภายใน <strong class="whitespace-nowrap">48 ชั่วโมง</strong></span>
+                    </p>
+                </article>
+
+                <article data-reveal class="min-w-0 rounded-[18px] border border-line bg-white p-7 shadow-card max-sm:p-5 print:shadow-none">
+                    <div class="flex items-center gap-4 lg:block"><span class="grid size-[52px] shrink-0 place-items-center rounded-[14px] bg-brand-grad text-white"><svg class="size-[1.15em] shrink-0 size-[26px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span><div><p class="mb-0.5 text-[.8rem] font-semibold text-brand-purple lg:mt-4">Partner Recognition Program</p><h3 class="text-[1.2rem] font-bold text-navy">ตราสัญลักษณ์และรางวัล</h3></div></div>                    <p class="mt-3 mb-4 text-[.94rem] text-muted">สมาชิกใช้ตราสัญลักษณ์ CVR-APP ประชาสัมพันธ์องค์กรได้ และคณะฯ จะมอบรางวัลในการประชุมวิชาการประจำปี</p>
+                    <ul>
+                                                    <li class="flex flex-col border-t border-line py-2">
+                                <strong class="text-[.93rem] text-navy">Certificate of Partnership</strong>
+                                <span class="text-[.85rem] text-muted">ใบรับรองการเป็นเครือข่ายความร่วมมือ</span>
+                            </li>
+                                                    <li class="flex flex-col border-t border-line py-2">
+                                <strong class="text-[.93rem] text-navy">Outstanding Referral Partner Award</strong>
+                                <span class="text-[.85rem] text-muted">รางวัลเครือข่ายส่งต่อดีเด่น</span>
+                            </li>
+                                                    <li class="flex flex-col border-t border-line py-2">
+                                <strong class="text-[.93rem] text-navy">Academic Excellence Partner Award</strong>
+                                <span class="text-[.85rem] text-muted">รางวัลเครือข่ายวิชาการดีเด่น</span>
+                            </li>
+                                                    <li class="flex flex-col border-t border-line py-2">
+                                <strong class="text-[.93rem] text-navy">Continuing Education Excellence Award</strong>
+                                <span class="text-[.85rem] text-muted">รางวัลการศึกษาต่อเนื่องดีเด่น</span>
+                            </li>
+                                            </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 1–3. เกี่ยวกับโครงการ ===== -->
+    <section id="about" class="bg-tint py-[88px] max-sm:py-14">
+        <div class="wrap">
+            <header class="mb-10 max-w-[760px] max-sm:mb-7" data-reveal><p class="mb-2.5 text-[.85rem] font-semibold tracking-[.02em] text-brand-purple">1–3. เกี่ยวกับโครงการ</p><h2 class="mb-2 text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-navy">“ศูนย์กลางองค์ความรู้และบริการด้านสัตวแพทย์ระดับสากล”</h2><p class="text-muted italic">Center of Veterinary Knowledge and Services with Global Standards</p></header>
+            <div class="grid gap-9 lg:grid-cols-[1.4fr_1fr]">
+                <div data-reveal class="min-w-0">
+                    <h3 class="mb-3 text-[1.1rem] font-bold text-navy">หลักการและเหตุผล</h3>
+                                            <p class="mb-4 indent-8 text-muted max-sm:indent-4">คณะสัตวแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่ มีพันธกิจผลิตบัณฑิตสัตวแพทย์ที่มีคุณภาพ สร้างองค์ความรู้และนวัตกรรม ให้บริการวิชาการแก่สังคม และพัฒนาระบบบริการสุขภาพสัตว์ให้ได้มาตรฐานระดับประเทศและนานาชาติ โดยมีศูนย์ NOVEL เป็นกลไกสำคัญในการขับเคลื่อน</p>
+                                            <p class="mb-4 indent-8 text-muted max-sm:indent-4">การดูแลสัตว์ป่วยในปัจจุบันซับซ้อนขึ้นทั้งด้านการวินิจฉัย การรักษาเฉพาะทาง เทคโนโลยี และการดูแลแบบสหสาขาวิชาชีพ จึงต้องอาศัยระบบเครือข่ายการส่งต่อผู้ป่วย (Veterinary Referral System) ที่มีมาตรฐานและการสื่อสารข้อมูลทางการแพทย์ที่มีประสิทธิภาพ</p>
+                                            <p class="mb-4 indent-8 text-muted max-sm:indent-4">การพัฒนาศักยภาพบุคลากรผ่านการศึกษาต่อเนื่อง (CPD) การแลกเปลี่ยนความรู้ และการวิจัยร่วม คือหัวใจของการสร้างระบบนิเวศทางวิชาชีพ (Veterinary Professional Ecosystem) ที่เข้มแข็ง</p>
+                                            <p class="mb-4 indent-8 text-muted max-sm:indent-4">คะแนนสะสมในโครงการมีไว้เพื่อสนับสนุนการพัฒนาวิชาการและการเรียนรู้ของบุคลากร มิใช่ค่าตอบแทนหรือผลประโยชน์จากการส่งต่อผู้ป่วย เพื่อให้เป็นไปตามหลักจริยธรรมวิชาชีพ หลักธรรมาภิบาล และมาตรฐานการประกอบวิชาชีพสัตวแพทย์</p>
+                                    </div>
+                <div class="grid min-w-0 content-start gap-5">
+                    <div data-reveal class="rounded-[18px] bg-white shadow-card p-6 max-sm:p-5 print:shadow-none">
+                        <h3 class="mb-2 text-[1.1rem] font-bold text-navy">วัตถุประสงค์</h3>
+                        <ol>
+                                                            <li class="relative py-1.5 pl-10 text-[.94rem]">
+                                    <span class="absolute top-2 left-0 grid size-7 place-items-center rounded-full bg-tint text-[.85rem] font-bold text-brand-blue-600">1</span>
+                                    พัฒนาเครือข่ายการส่งต่อสัตว์ป่วยทางสัตวแพทย์ที่มีคุณภาพ                                </li>
+                                                            <li class="relative py-1.5 pl-10 text-[.94rem]">
+                                    <span class="absolute top-2 left-0 grid size-7 place-items-center rounded-full bg-tint text-[.85rem] font-bold text-brand-blue-600">2</span>
+                                    ส่งเสริมการพัฒนาวิชาชีพอย่างต่อเนื่อง                                </li>
+                                                            <li class="relative py-1.5 pl-10 text-[.94rem]">
+                                    <span class="absolute top-2 left-0 grid size-7 place-items-center rounded-full bg-tint text-[.85rem] font-bold text-brand-blue-600">3</span>
+                                    สนับสนุนการแลกเปลี่ยนองค์ความรู้ระหว่างสถานพยาบาลสัตว์                                </li>
+                                                            <li class="relative py-1.5 pl-10 text-[.94rem]">
+                                    <span class="absolute top-2 left-0 grid size-7 place-items-center rounded-full bg-tint text-[.85rem] font-bold text-brand-blue-600">4</span>
+                                    ยกระดับมาตรฐานการรักษาและคุณภาพบริการทางสัตวแพทย์ สนับสนุนบทบาทของคณะฯ ในการเป็นศูนย์กลางองค์ความรู้ การบริการวิชาการ และเครือข่ายบริการสัตวแพทย์ของภูมิภาค                                </li>
+                                                    </ol>
+                    </div>
+                    <div data-reveal class="rounded-[18px] bg-white shadow-card p-6 max-sm:p-5 print:shadow-none">
+                        <h3 class="mb-2 text-[1.1rem] font-bold text-navy">กลุ่มเป้าหมาย</h3>
+                        <ul>
+                                                            <li class="flex gap-2 py-1 text-[.94rem]"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>คลินิกรักษา และโรงพยาบาลสัตว์เอกชน</li>
+                                                            <li class="flex gap-2 py-1 text-[.94rem]"><svg class="size-[1.15em] shrink-0 mt-[.3em] text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>โรงพยาบาลสัตว์หน่วยงานการศึกษาและราชการ</li>
+                                                    </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 10–11. ตัวชี้วัด & ผลที่คาดว่าจะได้รับ ===== -->
+    <section id="kpi" class="py-[88px] max-sm:py-14">
+        <div class="wrap">
+            <header class="mb-10 max-w-[760px] max-sm:mb-7" data-reveal><p class="mb-2.5 text-[.85rem] font-semibold tracking-[.02em] text-brand-purple">10–11. ตัวชี้วัดความสำเร็จ</p><h2 class="mb-2 text-[clamp(1.6rem,3vw,2.2rem)] font-bold text-navy">เป้าหมายที่เราวัดผลได้</h2></header>
+            <ul class="grid gap-5 xs:grid-cols-2 lg:grid-cols-4">
+                                    <li data-reveal class="flex flex-col gap-1.5 rounded-[18px] border border-line p-[26px] text-muted max-sm:p-[18px]">
+                        <span class="font-display text-[2.4rem] leading-none font-extrabold text-navy max-sm:text-[1.9rem]">100+</span>
+                        <span>สมาชิกเครือข่ายไม่น้อยกว่า 100 แห่ง ภายใน 3 ปี</span>
+                    </li>
+                                    <li data-reveal class="flex flex-col gap-1.5 rounded-[18px] border border-line p-[26px] text-muted max-sm:p-[18px]">
+                        <span class="font-display text-[2.4rem] leading-none font-extrabold text-navy max-sm:text-[1.9rem]">+20%</span>
+                        <span>สัตวแพทย์และบุคลากรเข้าร่วมกิจกรรมวิชาการเพิ่มขึ้นต่อปี</span>
+                    </li>
+                                    <li data-reveal class="flex flex-col gap-1.5 rounded-[18px] border border-line p-[26px] text-muted max-sm:p-[18px]">
+                        <span class="font-display text-[2.4rem] leading-none font-extrabold text-navy max-sm:text-[1.9rem]">95%</span>
+                        <span>Referral Case ได้รับข้อมูลตอบกลับครบถ้วน</span>
+                    </li>
+                                    <li data-reveal class="flex flex-col gap-1.5 rounded-[18px] border border-line p-[26px] text-muted max-sm:p-[18px]">
+                        <span class="font-display text-[2.4rem] leading-none font-extrabold text-navy max-sm:text-[1.9rem]">90%</span>
+                        <span>ความพึงพอใจของสมาชิกเครือข่าย</span>
+                    </li>
+                            </ul>
+
+            <blockquote data-reveal class="mt-10 rounded-3xl bg-tint px-10 py-9 text-center text-[1.1rem] max-sm:px-5 max-sm:py-[26px] max-sm:text-base">
+                <div class="flex items-center justify-center gap-10 max-sm:gap-5">
+                    <img src="assets/img/logo-cvr-app-vertical.png" width="1570" height="1634"
+                         alt="CVR-APP – CMU Veterinary Referral &amp; Academic Partnership Program"
+                         class="block h-[200px] w-auto mix-blend-multiply max-sm:h-[120px]">
+                    <span class="h-[150px] w-px bg-line max-sm:h-[90px]" aria-hidden="true"></span>
+                    <img src="assets/img/logo-novel-cmu.png" width="894" height="947"
+                         alt="NOVEL CMU – ศูนย์การเรียนรู้และส่งเสริมสุขภาพทางสัตวแพทย์ภาคเหนือ"
+                         class="block h-[200px] w-auto max-sm:h-[120px]">
+                </div>
+                <p class="mx-auto mt-6 max-w-[820px]">เกิดเครือข่ายความร่วมมือทางสัตวแพทย์ที่เชื่อมโยงการรักษา การเรียนรู้ และการพัฒนาวิชาชีพเข้าด้วยกัน ส่งผลให้สัตว์ป่วยได้รับการดูแลอย่างมีคุณภาพ บุคลากรได้รับการพัฒนาอย่างต่อเนื่อง และเกิดระบบบริการทางสัตวแพทย์ที่มีมาตรฐานระดับสากลอย่างยั่งยืน</p>
+            </blockquote>
+        </div>
+    </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact" class="bg-navy pt-12 pb-6 text-[.92rem] text-[#c8d3ee]">
+    <div class="wrap grid items-center gap-8 lg:grid-cols-[auto_1fr_auto] lg:gap-12 max-lg:justify-items-center max-lg:text-center">
+        <!-- 1. โลโก้ (ทำเป็นสีขาวล้วนด้วย filter) -->
+        <a href="#top" class="block shrink-0">
+            <img src="assets/img/logo-cvr-app.png" width="1603" height="497"
+                 alt="CVR-APP – CMU Veterinary Referral &amp; Academic Partnership Program, Faculty of Veterinary Medicine, Chiang Mai University"
+                 class="block h-[72px] w-auto max-w-full brightness-0 invert max-sm:h-[56px]">
+        </a>
+
+        <!-- 2. เนื้อหา -->
+        <div class="min-w-0 lg:border-l lg:border-white/15 lg:pl-12">
+            <p class="mb-1 font-semibold text-white">ศูนย์การเรียนรู้และส่งเสริมสุขภาพทางสัตวแพทย์ภาคเหนือ</p>
+            <p>Northern Regional Veterinary Healthcare and Learning Center (NOVEL)<br>คณะสัตวแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่</p>
+        </div>
+
+        <!-- 3. ดาวน์โหลดไฟล์ -->
+        <a href="assets/docs/CVR-APP-2026.pdf" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 rounded-full font-semibold no-underline transition duration-200 hover:-translate-y-0.5 bg-white px-6 py-3 whitespace-nowrap text-navy max-sm:w-full max-sm:justify-center print:hidden">
+            <svg class="size-[1.15em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> ดาวน์โหลดเอกสารโครงการ (PDF)
+        </a>
+    </div>
+    <p class="wrap mt-7 border-t border-white/10 pt-[18px] text-center text-[.82rem]">© 2026 คณะสัตวแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่</p>
+</footer>
+
+<script src="assets/js/app.js?v=5" defer></script>
+</body>
+</html>

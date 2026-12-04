@@ -1,0 +1,10 @@
+# ไฟล์ที่สร้างจาก index.php สำหรับแจกจ่าย (สร้างใหม่ได้ทุกเมื่อ)
+dist/
+CVR-APP-html/
+*.zip
+
+# ระบบปฏิบัติการ / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
