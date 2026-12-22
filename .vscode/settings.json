@@ -4,6 +4,12 @@
     "css.lint.unknownAtRules": "ignore",
     "scss.lint.unknownAtRules": "ignore",
     "less.lint.unknownAtRules": "ignore",
-    // CSS ที่ฝังใน <style> ของไฟล์ HTML/PHP เป็น Tailwind ทั้งหมด ไม่ต้องตรวจด้วยตัวตรวจ CSS ปกติ
-    "html.validate.styles": false
+    "html.validate.styles": false,
+
+    // Intelephense ตรวจ CSS ที่ฝังในไฟล์ PHP เอง (คำเตือน @theme/@utility/@apply มาจากตรงนี้)
+    // CSS ในไฟล์นี้เป็น Tailwind ทั้งหมด จึงปิดการตรวจภาษาที่ฝังไว้ — การตรวจ PHP ยังทำงานตามปกติ
+    "intelephense.diagnostics.embeddedLanguages": false,
+
+    // ให้ VS Code ใช้ PHP ของ XAMPP ตรวจไวยากรณ์ (ถ้าติดตั้ง XAMPP ไว้ที่อื่น แก้ path นี้)
+    "php.validate.executablePath": "C:\\xampp\\php\\php.exe"
 }
