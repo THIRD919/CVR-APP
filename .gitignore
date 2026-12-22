@@ -7,4 +7,5 @@ CVR-APP-html/
 Thumbs.db
 desktop.ini
 .DS_Store
-.vscode/
+.vscode/*
+!.vscode/settings.json

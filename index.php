@@ -3,6 +3,25 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/content.php';
 
+/**
+ * ตัวแปรเนื้อหาจาก includes/content.php (บอก editor ให้รู้จัก ไม่มีผลกับการทำงาน)
+ * @var array $site
+ * @var array $lineOAs
+ * @var array $tiers
+ * @var array $pointRules
+ * @var array $cvapUse
+ * @var array $cvapCannot
+ * @var array $tierConditions
+ * @var array $specialties
+ * @var array $reports
+ * @var array $awards
+ * @var array $rationale
+ * @var array $objectives
+ * @var array $targets
+ * @var array $kpis
+ * @var string $expectedOutcome
+ */
+
 /** escape ข้อความก่อนแสดงผล */
 function e(string $s): string
 {

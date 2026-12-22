@@ -1,0 +1,9 @@
+{
+    // index.php ใช้ Tailwind v4 (@theme, @utility, @apply) ใน <style type="text/tailwindcss">
+    // ตัวตรวจ CSS ของ VS Code ไม่รู้จักคำสั่งเหล่านี้ จึงปิดคำเตือนนี้
+    "css.lint.unknownAtRules": "ignore",
+    "scss.lint.unknownAtRules": "ignore",
+    "less.lint.unknownAtRules": "ignore",
+    // CSS ที่ฝังใน <style> ของไฟล์ HTML/PHP เป็น Tailwind ทั้งหมด ไม่ต้องตรวจด้วยตัวตรวจ CSS ปกติ
+    "html.validate.styles": false
+}
