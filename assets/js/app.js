@@ -35,6 +35,19 @@
         if (mq.matches) setMenu(false);
     });
 
+    /* ---------- Dialog (เช่น หน้าต่าง "เข้าสู่ระบบ — Coming Soon") ---------- */
+    document.querySelectorAll('[data-dialog-open]').forEach(function (btn) {
+        var dlg = document.getElementById(btn.getAttribute('data-dialog-open'));
+        if (!dlg || typeof dlg.showModal !== 'function') return;
+        btn.addEventListener('click', function () { dlg.showModal(); });
+    });
+    document.querySelectorAll('dialog').forEach(function (dlg) {
+        dlg.addEventListener('click', function (e) {
+            // ปิดเมื่อกดปุ่มปิด หรือคลิกพื้นหลังนอกกล่อง
+            if (e.target === dlg || e.target.closest('[data-dialog-close]')) dlg.close();
+        });
+    });
+
     /* ---------- Reveal on scroll ---------- */
     var targets = document.querySelectorAll('[data-reveal]');
     if ('IntersectionObserver' in window) {

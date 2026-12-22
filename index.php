@@ -20,10 +20,21 @@ function icon(string $name, string $class = ''): string
         'clock'    => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
         'award'    => '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
         'download' => '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>',
+        'login'    => '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M4 12h11m0 0-4-4m4 4-4 4"/>',
+        'qr'       => '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>',
     ];
     $p = $paths[$name] ?? '';
     $cls = trim('size-[1.15em] shrink-0 ' . $class);
     return '<svg class="' . $cls . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';
+}
+
+/** ไอคอน LINE (สี่เหลี่ยมมุมมนสีเขียว + ตัวอักษร LINE) */
+function line_badge(string $class = 'size-6'): string
+{
+    return '<svg class="shrink-0 ' . $class . '" viewBox="0 0 24 24" aria-hidden="true">'
+        . '<rect width="24" height="24" rx="6" fill="#06C755"/>'
+        . '<text x="12" y="14.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="700" fill="#fff">LINE</text>'
+        . '</svg>';
 }
 
 /** หัวข้อของแต่ละ section */
@@ -154,8 +165,12 @@ $tierBadge = [
             <?php foreach (['#tiers' => 'ระดับสมาชิก', '#points' => 'สะสมคะแนน', '#support' => 'บริการเครือข่าย', '#about' => 'เกี่ยวกับโครงการ'] as $href => $label): ?>
                 <a href="<?= $href ?>" class="border-b border-line py-3.5 font-medium whitespace-nowrap text-muted no-underline hover:text-brand-blue-600 nav:border-0 nav:py-0"><?= e($label) ?></a>
             <?php endforeach; ?>
+            <a href="<?= e($site['ebook_url']) ?>" target="_blank" rel="noopener"
+               class="<?= $btnGhost ?> mt-3.5 justify-center px-[1.1em] py-2 text-[.9rem] whitespace-nowrap nav:mt-0">
+                <?= icon('doc') ?> E-Book NOVEL
+            </a>
             <a href="<?= e($site['pdf']) ?>" target="_blank" rel="noopener"
-               class="<?= $btnPrimary ?> mt-3.5 justify-center px-[1.1em] py-2 text-[.9rem] whitespace-nowrap nav:mt-0">
+               class="<?= $btnPrimary ?> mt-3 justify-center px-[1.1em] py-2 text-[.9rem] whitespace-nowrap nav:mt-0">
                 <?= icon('download') ?> เอกสารโครงการ
             </a>
         </nav>
@@ -168,7 +183,7 @@ $tierBadge = [
     <section class="relative isolate overflow-hidden pt-[72px] pb-14 max-sm:pt-9 max-sm:pb-10">
         <div aria-hidden="true"
              class="hero-ribbon absolute -top-[140px] -right-[220px] -z-10 size-[680px] max-lg:-top-[180px] max-lg:-right-[260px] max-lg:size-[520px] print:hidden"></div>
-        <div class="wrap">
+        <div class="wrap lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12">
             <div class="max-w-[820px]">
                 <p class="mb-2.5 text-[.85rem] font-semibold tracking-[.02em] text-brand-purple">
                     ปีโครงการ <?= (int) $site['year'] ?> · <?= e($site['faculty']) ?>
@@ -185,15 +200,41 @@ $tierBadge = [
                 <div class="mt-6 flex flex-wrap gap-3 print:hidden">
                     <a href="#tiers" class="<?= $btnPrimary ?> px-6 py-3 max-sm:flex-auto max-sm:justify-center">ดูสิทธิประโยชน์</a>
                     <a href="#points" class="<?= $btnGhost ?> px-6 py-3 max-sm:flex-auto max-sm:justify-center">เกณฑ์การได้คะแนน</a>
+                    <?php if (in_array($site['login_url'], ['', '#'], true)): /* ยังไม่มีระบบ → เปิดหน้าต่าง Coming Soon */ ?>
+                        <button type="button" data-dialog-open="login-soon" aria-haspopup="dialog" class="<?= $btnGhost ?> cursor-pointer px-6 py-3 max-sm:flex-auto max-sm:justify-center"><?= icon('login') ?> เข้าสู่ระบบ</button>
+                    <?php else: ?>
+                        <a href="<?= e($site['login_url']) ?>" class="<?= $btnGhost ?> px-6 py-3 max-sm:flex-auto max-sm:justify-center"><?= icon('login') ?> เข้าสู่ระบบ</a>
+                    <?php endif; ?>
                 </div>
             </div>
+
+            <!-- ภาพปก E-Book NOVEL CMU: จอ ≥ lg อยู่ขวาของข้อความ / จอเล็กกว่าอยู่ใต้ปุ่ม "เข้าสู่ระบบ" — กดแล้วเปิด E-Book บน Google Drive -->
+            <a href="<?= e($site['ebook_url']) ?>" target="_blank" rel="noopener"
+               aria-label="เปิด E-Book ศูนย์การเรียนรู้และส่งเสริมสุขภาพทางสัตวแพทย์ภาคเหนือ (NOVEL CMU)"
+               class="group relative mx-auto mt-10 block w-full max-w-[340px] rotate-[2deg] no-underline transition duration-300 hover:-translate-y-1.5 hover:rotate-[1deg] max-sm:mt-9 lg:mx-0 lg:mt-0 lg:w-[310px] lg:max-w-none lg:rotate-[4deg] xl:w-[340px] print:hidden">
+                <span class="absolute -top-3 -left-3 z-10 rounded-full bg-brand-grad px-3 py-1 text-[.75rem] font-bold tracking-[.06em] text-white shadow-[0_6px_14px_rgb(46_155_214/.35)]">E-BOOK</span>
+                <span class="block overflow-hidden rounded-[18px] bg-white shadow-[0_24px_50px_rgb(29_58_138/.22)] ring-1 ring-black/5">
+                    <img src="assets/img/ebook-novel-cover.png" width="533" height="499"
+                         alt="ปก E-Book ศูนย์การเรียนรู้และส่งเสริมสุขภาพทางสัตวแพทย์ภาคเหนือ"
+                         class="block h-[250px] w-full object-cover object-top xl:h-[275px]">
+                    <span class="flex items-center justify-between gap-3 px-5 py-3.5">
+                        <span class="min-w-0">
+                            <span class="block text-[.95rem] leading-tight font-bold text-navy">E-Book NOVEL CMU</span>
+                            <span class="block text-[.78rem] text-muted">แนะนำศูนย์และบริการ</span>
+                        </span>
+                        <span class="inline-flex shrink-0 items-center gap-1 text-[.85rem] font-semibold text-brand-blue-600 transition group-hover:gap-2">
+                            อ่านเลย <span aria-hidden="true">→</span>
+                        </span>
+                    </span>
+                </span>
+            </a>
         </div>
     </section>
 
     <!-- ===== 6. ระดับสมาชิก ===== -->
     <section id="tiers" class="py-[88px] max-sm:py-14">
         <div class="wrap">
-            <?= section_head('6. ระดับสมาชิก', 'สามระดับ สิทธิประโยชน์เพิ่มขึ้นตามความร่วมมือ', 'ระดับสมาชิกคำนวณจากคะแนนสะสม CVAP และประกาศทุกเดือนมกราคม') ?>
+            <?= section_head('ระดับสมาชิก', 'สามระดับ สิทธิประโยชน์เพิ่มขึ้นตามความร่วมมือ', 'ระดับสมาชิกคำนวณจากคะแนนสะสม CVAP และประกาศทุกเดือนมกราคม') ?>
 
             <div class="grid gap-5 lg:grid-cols-3">
                 <?php foreach ($tiers as $t): $isTop = $t['key'] === 'platinum'; ?>
@@ -233,19 +274,21 @@ $tierBadge = [
     <!-- ===== 4–5. หลักเกณฑ์คะแนน ===== -->
     <section id="points" class="bg-tint py-[88px] max-sm:py-14">
         <div class="wrap">
-            <?= section_head('4–5. ระบบคะแนน CMU Veterinary Academic Point (CVAP)', 'ได้คะแนนจากอะไรบ้าง', 'CVAP คือคะแนนสะสมสำหรับองค์กรสมาชิก เพื่อใช้รับสิทธิประโยชน์ทางวิชาการ') ?>
+            <?= section_head('ระบบคะแนน CMU Veterinary Academic Point (CVAP)', 'ได้คะแนนจากอะไรบ้าง', 'CVAP คือคะแนนสะสมสำหรับองค์กรสมาชิก เพื่อใช้รับสิทธิประโยชน์ทางวิชาการ') ?>
 
-            <div data-reveal class="grid gap-8 <?= $card ?> p-7 sm:grid-cols-2 sm:gap-x-12 max-sm:gap-6 max-sm:p-5 print:shadow-none">
+            <div data-reveal class="grid gap-8 <?= $card ?> p-7 lg:grid-cols-2 lg:gap-x-12 max-sm:gap-6 max-sm:p-5 print:shadow-none">
                 <?php foreach ($pointRules as $i => $g): ?>
                     <?php /* 2 คอลัมน์: 5.1 + 5.2 ซ้อนกันทางซ้าย, 5.3 อยู่ขวาเต็มความสูง */ ?>
-                    <div class="min-w-0 <?= $i === 2 ? 'sm:col-start-2 sm:row-span-2 sm:row-start-1' : '' ?>">
+                    <div class="min-w-0 <?= $i === 2 ? 'lg:col-start-2 lg:row-span-2 lg:row-start-1' : '' ?>">
                         <h3 class="mb-2 text-[1.05rem] font-bold text-navy"><?= e($g['group']) ?></h3>
                         <ul>
                             <?php foreach ($g['items'] as $it): ?>
                                 <li class="flex items-center justify-between gap-4 border-b border-line py-2.5 text-[.95rem] max-sm:flex-col max-sm:items-start max-sm:gap-1">
                                     <span><?= e($it['label']) ?></span>
-                                    <span class="shrink-0 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
-                                        <b class="font-display text-[1.05rem] text-brand-blue-600"><?= (int) $it['points'] ?></b> <?= e($it['unit']) ?>
+                                    <?php /* ป้ายกว้างเท่ากันทุกอัน: ช่องตัวเลขกว้างคงที่ชิดขวา + หน่วยชิดซ้าย → ตรงแนวกันทุกแถว */ ?>
+                                    <span class="grid w-[9rem] shrink-0 grid-cols-[1.4rem_1fr] items-baseline gap-1.5 rounded-full bg-tint px-3 py-1 text-[.82rem] whitespace-nowrap text-muted">
+                                        <b class="text-right font-display text-[1.05rem] text-brand-blue-600 tabular-nums"><?= (int) $it['points'] ?></b>
+                                        <span><?= e($it['unit']) ?></span>
                                     </span>
                                 </li>
                             <?php endforeach; ?>
@@ -289,7 +332,7 @@ $tierBadge = [
     ?>
     <section id="support" class="py-[88px] max-sm:py-14">
         <div class="wrap">
-            <?= section_head('7–9. บริการสำหรับสมาชิกเครือข่าย', 'ปรึกษาก่อนส่ง รู้ผลหลังส่ง ได้รับการยกย่อง') ?>
+            <?= section_head('บริการสำหรับสมาชิกเครือข่าย', 'ปรึกษาก่อนส่ง รู้ผลหลังส่ง') ?>
 
             <div class="grid gap-5 lg:grid-cols-3">
                 <article data-reveal class="<?= $programCard ?>">
@@ -334,7 +377,7 @@ $tierBadge = [
     <!-- ===== 1–3. เกี่ยวกับโครงการ ===== -->
     <section id="about" class="bg-tint py-[88px] max-sm:py-14">
         <div class="wrap">
-            <?= section_head('1–3. เกี่ยวกับโครงการ', '“' . $site['vision_th'] . '”', $site['vision_en'], true) ?>
+            <?= section_head('เกี่ยวกับโครงการ', '“' . $site['vision_th'] . '”', $site['vision_en'], true) ?>
 
             <div class="grid gap-9 lg:grid-cols-[1.4fr_1fr]">
                 <div data-reveal class="min-w-0">
@@ -371,7 +414,7 @@ $tierBadge = [
     <!-- ===== 10–11. ตัวชี้วัด & ผลที่คาดว่าจะได้รับ ===== -->
     <section id="kpi" class="py-[88px] max-sm:py-14">
         <div class="wrap">
-            <?= section_head('10–11. ตัวชี้วัดความสำเร็จ', 'เป้าหมายที่เราวัดผลได้') ?>
+            <?= section_head('ตัวชี้วัดความสำเร็จ', 'เป้าหมายที่เราวัดผลได้') ?>
 
             <ul class="grid gap-5 xs:grid-cols-2 lg:grid-cols-4">
                 <?php foreach ($kpis as $k): ?>
@@ -416,14 +459,92 @@ $tierBadge = [
         </div>
 
         <!-- 3. ดาวน์โหลดไฟล์ -->
-        <a href="<?= e($site['pdf']) ?>" target="_blank" rel="noopener"
-           class="<?= $btn ?> bg-white px-6 py-3 whitespace-nowrap text-navy max-sm:w-full max-sm:justify-center print:hidden">
-            <?= icon('download') ?> ดาวน์โหลดเอกสารโครงการ (PDF)
-        </a>
+        <div class="flex flex-col gap-3 max-sm:w-full print:hidden">
+            <a href="<?= e($site['pdf']) ?>" target="_blank" rel="noopener"
+               class="<?= $btn ?> justify-center bg-white px-6 py-3 whitespace-nowrap text-navy">
+                <?= icon('download') ?> ดาวน์โหลดเอกสารโครงการ (PDF)
+            </a>
+            <a href="<?= e($site['ebook_url']) ?>" target="_blank" rel="noopener"
+               class="<?= $btn ?> justify-center px-6 py-3 whitespace-nowrap text-white ring-2 ring-inset ring-white/40 hover:bg-white/10 hover:ring-white">
+                <?= icon('doc') ?> E-Book NOVEL CMU
+            </a>
+        </div>
     </div>
+    <!-- 4. ช่องทางติดต่อ LINE Official Account (ข้อมูลอยู่ที่ $lineOAs ใน includes/content.php) -->
+    <div class="wrap mt-10 border-t border-white/10 pt-10">
+        <div class="mb-7 text-center">
+            <h2 class="inline-flex items-center gap-2.5 text-[1.15rem] font-bold text-balance text-white max-sm:flex-col max-sm:gap-2">
+                <?= line_badge('size-7') ?> ช่องทางติดต่อ LINE Official Account
+            </h2>
+            <p class="mt-1.5 text-[.88rem]">สแกน QR Code หรือกดปุ่มเพื่อเพิ่มเพื่อนและสอบถามข้อมูล</p>
+        </div>
+
+        <?php /* การ์ดแนวนอน: QR ซ้าย / ข้อมูลขวา จัดกึ่งกลางแนวตั้ง — มือถือเรียงแนวตั้งกึ่งกลาง */ ?>
+        <div class="mx-auto grid max-w-[1000px] gap-5 md:grid-cols-2">
+            <?php foreach ($lineOAs as $oa):
+                $isPurple = $oa['accent'] === 'purple';
+                $accentText = $isPurple ? 'text-brand-purple' : 'text-brand-blue-600';
+                $accentPill = $isPurple ? 'bg-brand-purple/10' : 'bg-brand-blue-600/10';
+                $accentBar  = $isPurple ? 'bg-brand-purple' : 'bg-brand-blue-600';
+                $url = 'https://line.me/R/ti/p/' . $oa['id'];
+            ?>
+                <div class="relative flex items-center gap-6 overflow-hidden rounded-[20px] bg-white p-6 text-muted shadow-[0_12px_30px_rgb(0_0_0/.18)] transition duration-200 hover:-translate-y-1 max-sm:flex-col max-sm:gap-4 max-sm:text-center">
+                    <span class="absolute inset-x-0 top-0 h-1 <?= $accentBar ?>" aria-hidden="true"></span>
+
+                    <div class="shrink-0 rounded-[16px] bg-tint p-2.5">
+                        <img src="<?= e($oa['qr']) ?>" width="132" height="132" loading="lazy"
+                             alt="QR Code สำหรับเพิ่มเพื่อน LINE Official <?= e($oa['tag']) ?> (<?= e($oa['id']) ?>)"
+                             class="block size-[132px] rounded-[10px] bg-white p-1.5">
+                    </div>
+
+                    <div class="flex min-w-0 flex-col items-start max-sm:items-center">
+                        <span class="mb-2 rounded-full px-2.5 py-0.5 text-[.75rem] font-semibold <?= $accentPill ?> <?= $accentText ?>"><?= e($oa['tag']) ?></span>
+                        <h3 class="mb-2 text-[1.02rem] leading-snug font-bold text-navy"><?= e($oa['name']) ?></h3>
+                        <p class="mb-4 flex items-center gap-1.5 text-[.85rem]">
+                            <?= icon('qr', $accentText) ?> Line Official ID: <b class="font-semibold text-navy"><?= e($oa['id']) ?></b>
+                        </p>
+                        <a href="<?= e($url) ?>" target="_blank" rel="noopener"
+                           class="<?= $btn ?> bg-[#06C755] px-4 py-2 text-[.85rem] text-white shadow-[0_6px_16px_rgb(6_199_85/.3)] hover:bg-[#05b34c] print:hidden">
+                            <?= line_badge('size-5 rounded-md ring-1 ring-white/60') ?> เพิ่มเพื่อนใน LINE
+                        </a>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+
     <p class="wrap mt-7 border-t border-white/10 pt-[18px] text-center text-[.82rem]">© <?= (int) $site['year'] ?> <?= e($site['faculty']) ?></p>
 </footer>
 
-<script src="assets/js/app.js?v=5" defer></script>
+<!-- ===== หน้าต่าง "เข้าสู่ระบบ — Coming Soon" (เปิดจากปุ่มเข้าสู่ระบบใน hero) ===== -->
+<dialog id="login-soon" aria-labelledby="login-soon-title"
+        class="m-auto w-[min(92vw,460px)] overflow-hidden rounded-[22px] bg-white p-0 text-muted shadow-[0_30px_60px_rgb(15_30_80/.3)] backdrop:bg-navy/55 backdrop:backdrop-blur-sm">
+    <div class="h-1.5 bg-brand-grad" aria-hidden="true"></div>
+    <div class="relative px-8 pt-9 pb-8 text-center max-sm:px-6">
+        <button type="button" data-dialog-close aria-label="ปิด"
+                class="absolute top-3 right-3 grid size-9 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-tint hover:text-navy">
+            <?= icon('cross') ?>
+        </button>
+
+        <img src="assets/img/logo-cvr-app.png" width="1603" height="497"
+             alt="CVR-APP – <?= e($site['full_name']) ?>"
+             class="mx-auto mb-5 block h-[64px] w-auto max-w-full max-sm:h-[52px]">
+        <p class="mb-1 text-[.78rem] font-semibold tracking-[.08em] text-brand-purple uppercase">Coming Soon</p>
+        <h2 id="login-soon-title" class="mb-3 text-[1.35rem] font-bold text-navy">เตรียมพบกับระบบเร็ว ๆ นี้</h2>
+        <p class="mb-3 leading-relaxed">
+            ขณะนี้ระบบอยู่ระหว่างการพัฒนา ท่านสามารถติดตามประกาศการเปิดให้บริการอย่างเป็นทางการผ่านเพจ Facebook
+            <a href="<?= e($site['facebook_url']) ?>" target="_blank" rel="noopener"
+               class="font-semibold text-brand-blue-600 underline decoration-brand-blue-600/40 underline-offset-[3px] transition hover:text-navy hover:decoration-navy">ศูนย์การเรียนรู้และส่งเสริมสุขภาพทางสัตวแพทย์ภาคเหนือ (NOVEL CMU)</a>
+        </p>
+        <p class="mb-6 text-[.9rem]">ขออภัยในความไม่สะดวก</p>
+
+        <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" data-dialog-close autofocus
+                    class="<?= $btnPrimary ?> cursor-pointer px-6 py-2.5 text-[.9rem] max-sm:flex-auto max-sm:justify-center">ตกลง</button>
+        </div>
+    </div>
+</dialog>
+
+<script src="assets/js/app.js?v=6" defer></script>
 </body>
 </html>

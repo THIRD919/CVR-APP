@@ -15,6 +15,34 @@ $site = [
     'vision_en' => 'Center of Veterinary Knowledge and Services with Global Standards',
     'pdf'       => 'assets/docs/CVR-APP-2026.pdf',
     'year'      => 2026,
+    // ปุ่ม "เข้าสู่ระบบ" ใน hero: ถ้าเป็น '#' หรือว่าง จะเปิดหน้าต่าง "Coming Soon" แทน
+    // เมื่อระบบพร้อม ใส่ URL หน้า login จริง ปุ่มจะลิงก์ไปที่นั่นทันที
+    'login_url' => '#',
+    // ลิงก์เพจ Facebook NOVEL CMU (ชื่อศูนย์ในหน้าต่าง Coming Soon เป็นลิงก์ไปที่นี่)
+    'facebook_url' => 'https://www.facebook.com/NOVEL.VMCMU/',
+    // E-Book ศูนย์ NOVEL CMU (ปุ่มบน navbar) — ไฟล์อยู่บน Google Drive ต้องแชร์แบบ "ทุกคนที่มีลิงก์"
+    'ebook_url' => 'https://drive.google.com/file/d/1ZwTLRLLOOUIELNG_ggRf0c8NidjtGazl/view',
+];
+
+/* ---------- ช่องทางติดต่อ LINE Official Account (footer) ----------
+ * qr = รูป QR ใน assets/img (เข้ารหัสลิงก์ https://line.me/R/ti/p/<id>)
+ * accent = สีป้ายบนการ์ด: 'blue' หรือ 'purple'
+ */
+$lineOAs = [
+    [
+        'tag'    => 'LINE OA คณะสัตวแพทยศาสตร์ มช.',
+        'name'   => 'คณะสัตวแพทยศาสตร์ มหาวิทยาลัยเชียงใหม่',
+        'id'     => '@516nppxg',
+        'qr'     => 'assets/img/qr-line-516nppxg.png',
+        'accent' => 'blue',
+    ],
+    [
+        'tag'    => 'LINE OA ศูนย์ NOVEL',
+        'name'   => 'ศูนย์การเรียนรู้และส่งเสริมสุขภาพทางสัตวแพทย์ภาคเหนือ',
+        'id'     => '@novel.vmcmu',
+        'qr'     => 'assets/img/qr-line-novel.vmcmu.png',
+        'accent' => 'purple',
+    ],
 ];
 
 /* ---------- ระดับสมาชิก ---------- */
@@ -36,7 +64,7 @@ $tiers = [
         ],
     ],
     [
-        'key' => 'platinum', 'name' => 'Platinum Partner', 'range' => '400 ขึ้นไป', 'min' => 400,
+        'key' => 'platinum', 'name' => 'Platinum Partner', 'range' => 'มากกว่า 400', 'min' => 400,
         'benefits' => [
             'ส่วนลดค่าลงทะเบียนกิจกรรมวิชาการ <strong>ร้อยละ 30</strong> สำหรับบุคลากรในหน่วยงาน 5 คนต่อปี',
             'คูปองส่วนลดค่ารักษาพยาบาล NOVEL ร้อยละ 10 (<strong>30 ใบ</strong>ต่อปี)',
@@ -49,7 +77,7 @@ $tiers = [
 /* ---------- หลักเกณฑ์การได้รับคะแนน (ใช้ทั้งตารางและเครื่องคำนวณ) ---------- */
 $pointRules = [
     [
-        'group' => '5.1 ด้านเครือข่ายการรักษา',
+        'group' => 'ด้านเครือข่ายการรักษา',
         'items' => [
             ['id' => 'ref',     'label' => 'Referral Case',                                   'points' => 2,  'unit' => 'คะแนน',          'input' => 'จำนวนเคส'],
             ['id' => 'ipd',     'label' => 'Referral Case ที่เข้ารับการรักษาแบบผู้ป่วยใน (IPD)', 'points' => 5,  'unit' => 'คะแนนเพิ่มเติม', 'input' => 'จำนวนเคส'],
@@ -57,14 +85,14 @@ $pointRules = [
         ],
     ],
     [
-        'group' => '5.2 ด้านการพัฒนาวิชาชีพ',
+        'group' => 'ด้านการพัฒนาวิชาชีพ',
         'items' => [
             ['id' => 'train',  'label' => 'ส่งสัตวแพทย์ พยาบาลสัตว์ หรือผู้ช่วยสัตวแพทย์เข้าร่วมอบรม', 'points' => 2, 'unit' => 'คะแนน ต่อคน', 'input' => 'จำนวนคน'],
             ['id' => 'online', 'label' => 'เข้าร่วม Life long education, Webinar หรือ CE Online',    'points' => 2, 'unit' => 'คะแนน ต่อคน', 'input' => 'จำนวนคน'],
         ],
     ],
     [
-        'group' => '5.3 ด้านวิชาการและการสร้างองค์ความรู้',
+        'group' => 'ด้านวิชาการและการสร้างองค์ความรู้',
         'items' => [
             ['id' => 'present', 'label' => 'นำเสนอผลงานวิชาการในการจัดประชุมวิชาการ',                 'points' => 5,  'unit' => 'คะแนน ต่อผลงาน', 'input' => 'จำนวนผลงาน'],
             ['id' => 'scopus',  'label' => 'ตีพิมพ์ผลงานวิชาการร่วมกับคณะในวารสารนานาชาติ (Scopus)', 'points' => 20, 'unit' => 'คะแนน ต่อผลงาน', 'input' => 'จำนวนผลงาน'],
